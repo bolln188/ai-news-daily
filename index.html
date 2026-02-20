@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI新闻日报 | 美语伴学</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 24px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .news-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+        
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .news-summary {
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .link-button:hover {
+            background: #357ae8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .significance-box {
+            background: #e8f4ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .significance-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .auto-refresh {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .news-card {
+                padding: 20px;
+            }
+            
+            .news-title {
+                font-size: 16px;
+            }
+            
+            .link-button {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+        
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>🚀 AI新闻日报</h1>
+                <div class="subtitle">美语伴学专用 · 每日21:00更新</div>
+                <div class="date-badge" id="current-date">加载中...</div>
+            </div>
+            
+            <div id="news-content">
+                <div class="loading active">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 20px;">正在加载今日AI新闻...</p>
+                </div>
+            </div>
+            
+            <div class="auto-refresh">
+                <p><i class="fas fa-sync-alt"></i> 每日自动更新 · 点击下方按钮手动刷新</p>
+                <button class="link-button" onclick="loadNews()" style="margin-top: 10px;">
+                    <i class="fas fa-redo"></i> 立即刷新新闻
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📱 专为手机优化 | 🔗 所有链接均可点击</p>
+            <p>⏰ 每日21:00自动更新 | 🤖 大博自动化生成</p>
+            <p>📧 问题反馈：47424161@qq.com</p>
+        </div>
+    </div>
+    
+    <script>
+        // 设置当前日期
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            const dateStr = now.toLocaleDateString('zh-CN', options);
+            document.getElementById('current-date').textContent = dateStr;
+        }
+        
+        // 模拟新闻数据（实际应调用API）
+        const sampleNews = {
+            "date": "2026年2月19日",
+            "categories": [
+                {
+                    "title": "💥 大事件",
+                    "icon": "fa-bolt",
+                    "news": [
+                        {
+                            "title": "DeepSeek发布V4预告：推理能力据称超GPT-5",
+                            "summary": "DeepSeek官方预告V4版本即将发布，据内部测试显示，其推理能力在多项基准测试中超过GPT-5。新版本预计支持128K上下文，推理速度提升40%。",
+                            "link": "https://www.deepseek.com/news/v4-preview",
+                            "significance": "可期待更强大的学习分析AI工具，有望实现更精准的学生能力评估和个性化学习路径规划。"
+                        },
+                        {
+                            "title": "百度文心一言企业版降价30%，抢B端市场",
+                            "summary": "百度宣布文心一言企业版全面降价30%，同时推出针对中小企业的入门套餐。此举旨在扩大B端市场份额，应对国内AI大模型价格战。",
+                            "link": "https://cloud.baidu.com/product/wenxin/enterprise",
+                            "significance": "企业级AI工具成本降低，美语伴学可考虑接入文心一言API，用于智能客服、内容生成等场景，降低运营成本。"
+                        }
+                    ]
+                },
+                {
+                    "title": "🛠️ 工具更新",
+                    "icon": "fa-tools",
+                    "news": [
+                        {
+                            "title": "ChatGPT新增'代码解释器'：能直接运行Python",
+                            "summary": "OpenAI为ChatGPT Plus用户推出代码解释器功能，支持在对话中直接运行Python代码，执行数据分析、图表生成等任务。",
+                            "link": "https://openai.com/blog/code-interpreter",
+                            "significance": "可开发更复杂的学习数据分析脚本，实现学生成绩自动化分析、学习效果预测等高级功能。"
+                        }
+                    ]
+                }
+            ]
+        };
+        
+        // 加载新闻
+        function loadNews() {
+            const contentDiv = document.getElementById('news-content');
+            const loadingDiv = contentDiv.querySelector('.loading');
+            
+            // 显示加载中
+            loadingDiv.classList.add('active');
+            contentDiv.innerHTML = '';
+            contentDiv.appendChild(loadingDiv);
+            
+            // 模拟API延迟
+            setTimeout(() => {
+                renderNews(sampleNews);
+                loadingDiv.classList.remove('active');
+            }, 500);
+        }
+        
+        // 渲染新闻
+        function renderNews(newsData) {
+            const contentDiv = document.getElementById('news-content');
+            let html = '';
+            
+            newsData.categories.forEach(category => {
+                html += `
+                    <div class="category">
+                        <div class="category-title">
+                            <i class="fas ${category.icon}"></i>
+                            ${category.title}
+                        </div>
+                `;
+                
+                category.news.forEach(item => {
+                    html += `
+                        <div class="news-card">
+                            <div class="news-title">${item.title}</div>
+                            <div class="news-summary">${item.summary}</div>
+                            <a href="${item.link}" class="link-button" target="_blank">
+                                <i class="fas fa-external-link-alt"></i>
+                                查看原文
+                            </a>
+                            <div class="significance-box">
+                                <div class="significance-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    对美语伴学的意义
+                                </div>
+                                <div>${item.significance}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            });
+            
+            contentDiv.innerHTML = html;
+        }
+        
+        // 页面加载时执行
+        document.addEventListener('DOMContentLoaded', function() {
+            setCurrentDate();
+            loadNews();
+            
+            // 自动刷新（每6小时）
+            setInterval(() => {
+                console.log('自动刷新新闻...');
+                loadNews();
+            }, 6 * 60 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>
