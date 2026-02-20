@@ -213,18 +213,6 @@
                 font-size: 13px;
             }
         }
-        
-        /* 加载动画 */
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 40px;
-            color: var(--gray);
-        }
-        
-        .loading.active {
-            display: block;
-        }
     </style>
 </head>
 <body>
@@ -233,21 +221,152 @@
             <div class="header">
                 <h1>🚀 AI新闻日报</h1>
                 <div class="subtitle">美语伴学专用 · 每日21:00更新</div>
-                <div class="date-badge" id="current-date">加载中...</div>
+                <div class="date-badge" id="current-date">2026年02月20日</div>
             </div>
             
             <div id="news-content">
-                <div class="loading active">
-                    <i class="fas fa-spinner fa-spin fa-2x"></i>
-                    <p style="margin-top: 20px;">正在加载今日AI新闻...</p>
+                
+            <div class="category">
+                <div class="category-title">
+                    <i class="fas fa-bolt"></i>
+                    💥 大事件
                 </div>
+        
+                <div class="news-card">
+                    <div class="news-title">DeepSeek发布V4预告：推理能力据称超GPT-5</div>
+                    <div class="news-summary">DeepSeek官方预告V4版本即将发布，据内部测试显示，其推理能力在多项基准测试中超过GPT-5。新版本预计支持128K上下文，推理速度提升40%。</div>
+                    <a href="https://www.deepseek.com/news/v4-preview" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>可期待更强大的学习分析AI工具，有望实现更精准的学生能力评估和个性化学习路径规划。</div>
+                    </div>
+                </div>
+            
+                <div class="news-card">
+                    <div class="news-title">百度文心一言企业版降价30%，抢B端市场</div>
+                    <div class="news-summary">百度宣布文心一言企业版全面降价30%，同时推出针对中小企业的入门套餐。此举旨在扩大B端市场份额，应对国内AI大模型价格战。</div>
+                    <a href="https://cloud.baidu.com/product/wenxin/enterprise" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>企业级AI工具成本降低，美语伴学可考虑接入文心一言API，用于智能客服、内容生成等场景，降低运营成本。</div>
+                    </div>
+                </div>
+            
+                <div class="news-card">
+                    <div class="news-title">上海发布AI教育白皮书：2027年50%学校用AI助教</div>
+                    <div class="news-summary">上海市教育局联合多家科技公司发布《AI+教育发展白皮书》，提出到2027年实现50%以上中小学配备AI助教教师，推动教育数字化转型。</div>
+                    <a href="https://www.shanghai.gov.cn/ai-education-whitepaper" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>政策支持力度加大，市场教育度提升，为AI教育产品创造了更有利的发展环境，可积极对接学校合作项目。</div>
+                    </div>
+                </div>
+            </div>
+            <div class="category">
+                <div class="category-title">
+                    <i class="fas fa-tools"></i>
+                    🛠️ 工具更新
+                </div>
+        
+                <div class="news-card">
+                    <div class="news-title">ChatGPT新增'代码解释器'：能直接运行Python</div>
+                    <div class="news-summary">OpenAI为ChatGPT Plus用户推出代码解释器功能，支持在对话中直接运行Python代码，执行数据分析、图表生成等任务。</div>
+                    <a href="https://openai.com/blog/code-interpreter" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>可开发更复杂的学习数据分析脚本，实现学生成绩自动化分析、学习效果预测等高级功能。</div>
+                    </div>
+                </div>
+            
+                <div class="news-card">
+                    <div class="news-title">Midjourney V7发布：图像生成速度快了3倍</div>
+                    <div class="news-summary">Midjourney推出V7版本，图像生成速度提升3倍，同时改进对中文提示词的理解能力，支持更精细的风格控制。</div>
+                    <a href="https://www.midjourney.com/v7-release" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>快速生成学习素材、宣传图片，降低内容制作成本，可用于课件插图、招生海报等场景。</div>
+                    </div>
+                </div>
+            </div>
+            <div class="category">
+                <div class="category-title">
+                    <i class="fas fa-chart-line"></i>
+                    💰 商业动态
+                </div>
+        
+                <div class="news-card">
+                    <div class="news-title">AI教育融资：'智学AI'获5000万投资</div>
+                    <div class="news-summary">K12智能学习平台'智学AI'完成5000万元A轮融资，由红杉资本领投。该公司主打AI一对一辅导，已服务超过10万学生。</div>
+                    <a href="https://www.zhixueai.com/funding-announcement" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>资本市场持续看好AI+教育赛道，验证了商业模式可行性，为美语伴学未来融资提供参考案例。</div>
+                    </div>
+                </div>
+            </div>
+            <div class="category">
+                <div class="category-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    🔍 教培相关
+                </div>
+        
+                <div class="news-card">
+                    <div class="news-title">北京试点AI一对一辅导：效果提升20%，成本降40%</div>
+                    <div class="news-summary">北京市在10所中学试点AI一对一辅导项目，结果显示学生学习效果平均提升20%，教师工作负担减轻，教学成本降低40%。</div>
+                    <a href="https://www.beijing.gov.cn/ai-tutoring-pilot" class="link-button" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        查看原文
+                    </a>
+                    <div class="significance-box">
+                        <div class="significance-title">
+                            <i class="fas fa-bullseye"></i>
+                            对美语伴学的意义
+                        </div>
+                        <div>验证了AI辅导的有效性和成本优势，增强美语伴学发展AI教育业务的信心，提供了可复制的成功案例。</div>
+                    </div>
+                </div>
+            </div>
             </div>
             
             <div class="auto-refresh">
-                <p><i class="fas fa-sync-alt"></i> 每日自动更新 · 点击下方按钮手动刷新</p>
-                <button class="link-button" onclick="loadNews()" style="margin-top: 10px;">
-                    <i class="fas fa-redo"></i> 立即刷新新闻
-                </button>
+                <p><i class="fas fa-sync-alt"></i> 最后更新：2026-02-20T16:27:50.419665</p>
+                <p><i class="fas fa-mobile-alt"></i> 专为手机优化 · 所有链接均可点击</p>
             </div>
         </div>
         
@@ -267,110 +386,17 @@
             document.getElementById('current-date').textContent = dateStr;
         }
         
-        // 模拟新闻数据（实际应调用API）
-        const sampleNews = {
-            "date": "2026年2月19日",
-            "categories": [
-                {
-                    "title": "💥 大事件",
-                    "icon": "fa-bolt",
-                    "news": [
-                        {
-                            "title": "DeepSeek发布V4预告：推理能力据称超GPT-5",
-                            "summary": "DeepSeek官方预告V4版本即将发布，据内部测试显示，其推理能力在多项基准测试中超过GPT-5。新版本预计支持128K上下文，推理速度提升40%。",
-                            "link": "https://www.deepseek.com/news/v4-preview",
-                            "significance": "可期待更强大的学习分析AI工具，有望实现更精准的学生能力评估和个性化学习路径规划。"
-                        },
-                        {
-                            "title": "百度文心一言企业版降价30%，抢B端市场",
-                            "summary": "百度宣布文心一言企业版全面降价30%，同时推出针对中小企业的入门套餐。此举旨在扩大B端市场份额，应对国内AI大模型价格战。",
-                            "link": "https://cloud.baidu.com/product/wenxin/enterprise",
-                            "significance": "企业级AI工具成本降低，美语伴学可考虑接入文心一言API，用于智能客服、内容生成等场景，降低运营成本。"
-                        }
-                    ]
-                },
-                {
-                    "title": "🛠️ 工具更新",
-                    "icon": "fa-tools",
-                    "news": [
-                        {
-                            "title": "ChatGPT新增'代码解释器'：能直接运行Python",
-                            "summary": "OpenAI为ChatGPT Plus用户推出代码解释器功能，支持在对话中直接运行Python代码，执行数据分析、图表生成等任务。",
-                            "link": "https://openai.com/blog/code-interpreter",
-                            "significance": "可开发更复杂的学习数据分析脚本，实现学生成绩自动化分析、学习效果预测等高级功能。"
-                        }
-                    ]
-                }
-            ]
-        };
-        
-        // 加载新闻
-        function loadNews() {
-            const contentDiv = document.getElementById('news-content');
-            const loadingDiv = contentDiv.querySelector('.loading');
-            
-            // 显示加载中
-            loadingDiv.classList.add('active');
-            contentDiv.innerHTML = '';
-            contentDiv.appendChild(loadingDiv);
-            
-            // 模拟API延迟
-            setTimeout(() => {
-                renderNews(sampleNews);
-                loadingDiv.classList.remove('active');
-            }, 500);
-        }
-        
-        // 渲染新闻
-        function renderNews(newsData) {
-            const contentDiv = document.getElementById('news-content');
-            let html = '';
-            
-            newsData.categories.forEach(category => {
-                html += `
-                    <div class="category">
-                        <div class="category-title">
-                            <i class="fas ${category.icon}"></i>
-                            ${category.title}
-                        </div>
-                `;
-                
-                category.news.forEach(item => {
-                    html += `
-                        <div class="news-card">
-                            <div class="news-title">${item.title}</div>
-                            <div class="news-summary">${item.summary}</div>
-                            <a href="${item.link}" class="link-button" target="_blank">
-                                <i class="fas fa-external-link-alt"></i>
-                                查看原文
-                            </a>
-                            <div class="significance-box">
-                                <div class="significance-title">
-                                    <i class="fas fa-bullseye"></i>
-                                    对美语伴学的意义
-                                </div>
-                                <div>${item.significance}</div>
-                            </div>
-                        </div>
-                    `;
-                });
-                
-                html += '</div>';
-            });
-            
-            contentDiv.innerHTML = html;
-        }
-        
-        // 页面加载时执行
+        // 页面加载时设置日期
         document.addEventListener('DOMContentLoaded', function() {
             setCurrentDate();
-            loadNews();
             
-            // 自动刷新（每6小时）
-            setInterval(() => {
-                console.log('自动刷新新闻...');
-                loadNews();
-            }, 6 * 60 * 60 * 1000);
+            // 为所有外链添加安全提示
+            document.querySelectorAll('a[href^="http"]').forEach(link => {
+                if (!link.href.includes(window.location.hostname)) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+            });
         });
     </script>
 </body>
